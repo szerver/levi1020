@@ -23,8 +23,8 @@ const NAMES = {n: "Anna Dóra Eszter Réka Zsófi Lili Petra Nóra Katalin Judit
                f: "Bence Gergő Máté Ádám Péter Tamás László Zoltán Dávid Balázs András Gábor Csaba István Márk Levente Attila Norbert Krisztián Ferenc".split(" ")};
 const BIOS = ["Jó beszélgetés mindenekelőtt.", "Spontán programokra mindig kapható vagyok.", "Aki megnevettet, fél nyert ügy.", "Nyugalmat és őszinteséget keresek.", "Szeretek új helyeket felfedezni.", "A hétvégém akkor jó, ha kimozdulok."];
 const PEOPLE = [];
-["n", "f"].forEach((g, gi) => NAMES[g].forEach((name, i) => [0, 1, 2].forEach(r => { // 120 kitalált profil, 18–65 év
-  const n = i * 3 + r, s = n * 7 + gi * 3;
+["n", "f"].forEach((g, gi) => NAMES[g].forEach((name, i) => [0, 1, 2, 3, 4, 5, 6, 7].forEach(r => { // 320 kitalált profil, 18–65 év
+  const n = i * 8 + r, s = n * 7 + gi * 3;
   PEOPLE.push({id: g + n, name, g, age: 18 + (n * 13 + gi * 5) % 48, area: DIST[s % 4], bio: BIOS[s % BIOS.length],
     acts: [...new Set([keys[s % keys.length], keys[(s + 3 + r) % keys.length], keys[(n + 7) % keys.length]])],
     times: [...new Set([TIMES[n % 3], TIMES[(n + 1 + r) % 3]])], likesYou: s % 3 === 0, verified: n % 4 !== 0,
