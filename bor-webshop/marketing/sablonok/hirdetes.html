@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="hu"><head><meta charset="utf-8"><style>
+@font-face{font-family:B;src:url(../../szirony/assets/bodoni-latin-ext.woff2);unicode-range:U+0100-02BA;font-weight:400 900}@font-face{font-family:B;src:url(../../szirony/assets/bodoni-latin.woff2);unicode-range:U+0000-00FF,U+2000-206F;font-weight:400 900}
+@font-face{font-family:I;src:url(../../szirony/assets/instrument-latin-ext.woff2);unicode-range:U+0100-02BA;font-weight:400 700}@font-face{font-family:I;src:url(../../szirony/assets/instrument-latin.woff2);unicode-range:U+0000-00FF,U+2000-206F;font-weight:400 700}
+*{box-sizing:border-box;margin:0}body{position:relative;width:100vw;height:100vh;overflow:hidden;color:#fff;font-family:I;background-size:cover;background-position:center}
+.jel{font:500 var(--j)/1 B;position:absolute}.t{position:absolute}h1{font:500 var(--h)/1.04 B;letter-spacing:-.01em}p{font-size:var(--p);line-height:1.4;margin-top:.7em}.g{display:inline-block;margin-top:1.1em;padding:.7em 1.3em;background:#fff;color:#5a0f1a;font-weight:600;font-size:var(--p)}
+</style></head><body><div class="jel">Szirony</div><div class="t"><h1></h1><p></p><span class="g"></span></div><script>
+const q=new URLSearchParams(location.search),g=k=>q.get(k)||'',f=g('f'),S=document.body.style;S.backgroundImage=`url(${g('kep')})`;
+const K={'1x1':[64,66,28],'4x5':[74,78,31],'9x16':[86,90,38],'szeles':[42,50,21]}[f];S.setProperty('--j',K[0]*.62+'px');S.setProperty('--h',K[1]+'px');S.setProperty('--p',K[2]+'px');
+const t=document.querySelector('.t').style,j=document.querySelector('.jel').style;
+if(f==='szeles'){j.left='56px';j.top='48px';t.left='56px';t.bottom='56px';t.width='44%'}else{const m=f==='9x16'?250:56;j.left='64px';j.top=m+'px';t.left='64px';t.right='64px';t.top=m+K[0]*.62+(f==='9x16'?44:26)+'px'}
+document.querySelector('h1').textContent=g('cim');const p=document.querySelector('p'),b=document.querySelector('.g');p.textContent=g('alcim');b.textContent=g('gomb');if(!g('alcim'))p.remove();if(!g('gomb'))b.remove();</script></body></html>

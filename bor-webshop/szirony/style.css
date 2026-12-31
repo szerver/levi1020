@@ -1,0 +1,155 @@
+/*
+Theme Name: Szirony
+Description: Prémium WooCommerce-sablon bőrdíszműves boltnak. Saját betűkkel és képekkel, külső hívások nélkül (GDPR).
+Version: 1.0.0
+Requires at least: 6.5
+Requires PHP: 7.4
+License: GPLv2 or later
+Text Domain: szirony
+*/
+@font-face{font-family:"Bodoni Moda";src:url(assets/bodoni-latin-ext.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:"Bodoni Moda";src:url(assets/bodoni-latin.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Instrument Sans";src:url(assets/instrument-latin-ext.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:"Instrument Sans";src:url(assets/instrument-latin.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+:root{--bordo:#5a0f1a;--mely:#2f070d;--tinta:#1c0f10;--halk:#6b5755;--puder:#f5e9e6;--konyak:#b4611f;--vonal:#dccfcc;--cim:"Bodoni Moda",Didot,"Bodoni MT",serif;--szoveg:"Instrument Sans",system-ui,sans-serif;--ol:max(5vw,20px)}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--tinta);font:400 17px/1.6 var(--szoveg);overflow-x:clip;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+img,video{max-width:100%;height:auto;display:block}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+h1,h2,h3{font-family:var(--cim);font-weight:500;line-height:1.08;letter-spacing:-.01em;margin:0 0 .5em;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,60px)}h2{font-size:clamp(28px,3.4vw,42px)}h3{font-size:22px;line-height:1.2}
+:focus-visible{outline:3px solid var(--konyak);outline-offset:3px}
+.ugras{position:absolute;left:-999px}.ugras:focus{left:12px;top:12px;z-index:99;background:#fff;padding:12px}
+.screen-reader-text{position:absolute!important;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.keret{max-width:1320px;margin-inline:auto;padding-inline:var(--ol)}
+.gomb,.button,button.button,.wc-block-components-button,.wp-element-button{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 28px;border:1px solid var(--bordo);background:var(--bordo);color:#fff;font:600 16px/1.2 var(--szoveg);text-decoration:none;cursor:pointer;transition:background .2s,color .2s;border-radius:0}
+.gomb:hover,.button:hover{background:var(--mely);color:#fff}
+.gomb-vilagos{background:#fff;color:var(--bordo);border-color:#fff}.gomb-vilagos:hover{background:var(--puder);color:var(--bordo)}
+
+/* Fejléc */
+.fej{position:sticky;top:0;z-index:50;background:#fff;color:var(--tinta);border-bottom:1px solid var(--vonal)}
+.admin-bar .fej{top:32px}
+.fej-sor{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;min-height:76px;padding-inline:var(--ol)}
+.fej-jel{font:500 32px/1 var(--cim);text-decoration:none;letter-spacing:.01em}.fej-jel img{max-height:48px;width:auto}
+.fej ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}.fej li ul{display:none}
+.fej nav a,.fej-jobb a{display:inline-flex;align-items:center;gap:8px;min-height:44px;text-decoration:none;font-weight:500;font-size:16px}
+.fej nav a:hover,.fej-jobb a:hover{text-decoration:underline}
+.fej-jobb{display:flex;justify-content:flex-end;gap:22px}
+.fej-jobb svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.5}
+.kosar-db{min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--konyak);color:#fff;font:600 13px/22px var(--szoveg);text-align:center}
+.menu-gomb{display:none;width:44px;height:44px;margin-left:-10px;border:0;background:none;color:inherit;cursor:pointer}
+.home .fej{position:absolute;inset:auto 0 auto 0;top:auto;background:none;color:#fff;border:0}.home .fej :focus-visible{outline-color:#fff}
+
+/* Nyitókép */
+.nyito{position:relative;display:grid;align-items:center;min-height:min(92vh,820px);background:var(--bordo);color:#fff;overflow:hidden}
+.nyito picture,.nyito picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:78% 60%}
+.nyito-szoveg{position:relative;padding:120px var(--ol) 60px;max-width:min(560px,34vw);box-sizing:content-box}
+.nyito h1{font-size:clamp(36px,4.6vw,68px)}.nyito p{max-width:34ch;font-size:19px;margin:0 0 28px}
+/* Szakaszok */
+.szakasz{padding-block:clamp(56px,8vw,112px)}
+.szakasz-fej{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:32px}.szakasz-fej h2{margin:0}.szakasz-fej a{white-space:nowrap;font-weight:500}
+.korbe{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);background:var(--bordo);color:#fff}
+.korbe-kep{min-height:440px;background:#4c0c16}.korbe-kep video{width:100%;height:100%;object-fit:cover;aspect-ratio:1}
+.korbe-szoveg{align-self:center;padding:56px var(--ol) 56px clamp(28px,6vw,96px)}.korbe-szoveg p{max-width:44ch}
+.kiskepes{position:relative;background:#77703a;color:#fff}.kiskepes img{width:100%;height:clamp(460px,58vw,820px);object-fit:cover}
+.kiskepes div{position:absolute;left:var(--ol);top:clamp(28px,5vw,72px);max-width:430px}.kiskepes p{margin:0 0 20px}
+.lepesek{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;list-style:none;margin:0;padding:0}
+.lepesek li{border-top:2px solid var(--bordo);padding-top:18px}.lepesek h3{margin-bottom:6px}.lepesek p{margin:0;color:var(--halk);font-size:16px}
+.monogram{background:var(--konyak);background:#a4561a;color:#fff}.monogram .keret{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:center;padding-block:clamp(48px,6vw,84px)}
+.monogram b{font:400 clamp(110px,17vw,220px)/.8 var(--cim);letter-spacing:.02em}.monogram p{max-width:46ch}
+
+/* Termékrács */
+ul.products{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 20px;list-style:none;margin:0;padding:0}
+ul.products::before,ul.products::after{display:none!important}
+ul.products li.product{width:auto!important;margin:0!important;float:none!important;position:relative;display:flex;flex-direction:column}
+ul.products li.product a{text-decoration:none}
+ul.products li.product .kep{position:relative;overflow:hidden;margin-bottom:14px;background:var(--puder);aspect-ratio:1}
+ul.products li.product .kep img{width:100%;height:100%;object-fit:cover;margin:0!important;transition:opacity .4s,transform .8s}
+.kep .kep2{position:absolute;inset:0;opacity:0}
+@media(hover:hover){ul.products li.product:hover .kep2{opacity:1}ul.products li.product:hover .kep img:only-child{transform:scale(1.04)}}
+ul.products li.product .woocommerce-loop-product__title{font:500 21px/1.2 var(--cim);padding:0;margin:0 0 4px}
+ul.products li.product .price{display:block;color:var(--tinta)!important;font-size:16px!important;margin:0!important}
+.szinek{display:flex;gap:6px;margin-top:10px}.szinek i{width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.25)}
+.onsale{position:absolute;z-index:2;top:12px!important;left:12px!important;right:auto!important;margin:0!important;min-height:0!important;min-width:0!important;padding:5px 10px!important;border-radius:0!important;background:var(--konyak)!important;color:#fff;font:600 14px/1.3 var(--szoveg)!important}
+.price del{opacity:.6;font-weight:400}.price ins{text-decoration:none}
+
+/* Bolt oldalak */
+.lap{padding-block:clamp(36px,5vw,72px) clamp(64px,8vw,112px)}
+.lap-szoveg{max-width:760px}.lap-szoveg h2{font-size:28px;margin-top:1.6em}.lap-szoveg h3{margin-top:1.4em}
+.lap-szoveg table:not(.shop_table,.variations){display:block;overflow-x:auto;border-collapse:collapse;font-size:15px;line-height:1.45}.lap-szoveg table:not(.shop_table,.variations) :is(th,td){text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-bottom:1px solid var(--vonal);min-width:120px}
+.woocommerce-breadcrumb{font-size:14px!important;color:var(--halk)!important;margin-bottom:20px!important}
+.woocommerce-breadcrumb a{color:inherit!important}
+.woocommerce-result-count{margin:0!important;color:var(--halk)}
+.woocommerce-ordering{margin:0!important}
+.bolt-sav{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:28px;padding-block:12px;border-block:1px solid var(--vonal)}
+.kat-sor{display:flex;gap:10px;overflow-x:auto;margin-bottom:24px;padding-bottom:4px}.kat-sor a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--tinta);text-decoration:none;font-weight:500}.kat-sor a[aria-current]{background:var(--bordo);border-color:var(--bordo);color:#fff}
+select,.input-text,input:not([type]),input[type=text],input[type=email],input[type=tel],input[type=password],input[type=number],input[type=search],textarea{min-height:50px;padding:10px 14px;border:1px solid #8d7a78;border-radius:0;background:#fff;color:var(--tinta);font:400 16px/1.4 var(--szoveg);max-width:100%}
+.woocommerce div.product{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+.woocommerce div.product>*{grid-column:1/-1}
+.woocommerce div.product div.images.images{grid-column:1;width:auto;float:none;margin:0;opacity:1!important}
+.woocommerce div.product div.summary.summary{grid-column:2;width:auto;float:none;margin:0;position:sticky;top:110px}
+.woocommerce div.product .product_title{font-size:clamp(32px,3.6vw,48px);margin-bottom:.25em}
+.woocommerce div.product p.price,.woocommerce div.product span.price{color:var(--tinta);font-size:22px;font-weight:600}
+.woocommerce div.product form.cart{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}
+.woocommerce div.product form.cart.variations_form{display:block}
+.woocommerce div.product form.cart .variations{margin:0 0 18px;border:0}.woocommerce div.product form.cart .variations :is(th,td){display:block;padding:0;text-align:left;line-height:1.5;background:none}
+.woocommerce div.product form.cart .variations label{font-weight:600}
+.woocommerce div.product form.cart .variations select{width:100%;min-width:0;margin:6px 0;background-size:22px}
+.szin-valaszto{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.szin-valaszto button{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 16px 0 11px;border:1px solid #8d7a78;background:#fff;color:var(--tinta);font:500 16px/1 var(--szoveg);cursor:pointer}.szin-valaszto button[aria-pressed=true]{border-color:var(--bordo);box-shadow:inset 0 0 0 1px var(--bordo)}.szin-valaszto button:disabled{opacity:.4}.szin-valaszto i{width:22px;height:22px;border-radius:50%;border:1px solid rgba(0,0,0,.2)}
+.van-valaszto,.reset_variations{display:none!important}
+.woocommerce-variation-add-to-cart{display:flex;flex-wrap:wrap;gap:12px}
+.woocommerce .quantity .qty{width:82px;min-height:52px;text-align:center}
+.woocommerce div.product form.cart .button{flex:1;min-width:200px;float:none}
+.woocommerce a.button,.woocommerce button.button,.woocommerce input.button,.woocommerce #respond input#submit,.woocommerce a.button.alt,.woocommerce button.button.alt,.woocommerce #payment #place_order{border-radius:0;min-height:52px;padding:14px 26px;background-color:var(--bordo);color:#fff;font:600 16px/1.35 var(--szoveg)}
+.woocommerce a.button:hover,.woocommerce button.button:hover,.woocommerce a.button.alt:hover,.woocommerce button.button.alt:hover,.woocommerce #payment #place_order:hover{background-color:var(--mely);color:#fff}
+.woocommerce div.product .woocommerce-tabs{margin-top:20px}
+.woocommerce div.product .woocommerce-tabs ul.tabs{padding:0;margin:0 0 28px;display:flex;gap:28px;overflow-x:auto}.woocommerce div.product .woocommerce-tabs ul.tabs::before{border-color:var(--vonal)}
+.woocommerce div.product .woocommerce-tabs ul.tabs li{flex:none;margin:0;padding:0;border:0;border-radius:0;background:none}.woocommerce div.product .woocommerce-tabs ul.tabs li::before,.woocommerce div.product .woocommerce-tabs ul.tabs li::after{display:none}
+.woocommerce div.product .woocommerce-tabs ul.tabs li a{padding:12px 0;font-weight:600;color:var(--halk)}.woocommerce div.product .woocommerce-tabs ul.tabs li.active a{color:var(--bordo);box-shadow:inset 0 -3px var(--bordo)}
+.woocommerce-Tabs-panel{max-width:760px}.woocommerce-Tabs-panel h2{font-size:28px}
+.woocommerce div.product div.images .flex-control-thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}.woocommerce div.product div.images .flex-control-thumbs li{width:auto;float:none}
+.product_meta{font-size:14px;color:var(--halk)}
+.woocommerce-message,.woocommerce-info,.woocommerce-error{border-top:0!important;background:var(--puder)!important;color:var(--tinta)!important;border-radius:0!important;outline:0}
+.woocommerce-error{background:#fbe3e0!important;color:#7a1010!important}
+.woocommerce-message::before,.woocommerce-info::before{color:var(--bordo)!important}
+.woocommerce table.shop_table{border:0;border-radius:0;border-collapse:collapse}.woocommerce table.shop_table :is(th,td){padding:16px 10px;border-top:1px solid var(--vonal)}
+.woocommerce table.cart td.actions .coupon .input-text{width:170px;padding:10px 14px}.woocommerce .stock{color:var(--halk);font-size:15px;margin:0 0 14px}
+.woocommerce table.cart img{width:96px!important}
+.woocommerce .cart-collaterals .cart_totals{float:right;width:min(480px,100%)}
+.woocommerce-checkout form.checkout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:0 clamp(28px,5vw,80px);align-items:start}
+.woocommerce-checkout form.checkout>*{grid-column:2}.woocommerce-checkout form.checkout #customer_details{grid-column:1;grid-row:1/span 20;width:auto}
+.woocommerce-checkout form.checkout .woocommerce-NoticeGroup{grid-column:1/-1;order:-1}
+.woocommerce-checkout .col2-set :is(.col-1,.col-2){float:none!important;width:100%!important}
+.woocommerce form .form-row{padding:0;margin:0 0 16px}.woocommerce form .form-row label{font-weight:500;line-height:1.5}
+.woocommerce form .form-row .input-text,.woocommerce form .form-row select{padding:12px 14px;border-color:#8d7a78}
+.woocommerce form .form-row-first,.woocommerce form .form-row-last{width:48.5%}
+.woocommerce-checkout #payment.woocommerce-checkout-payment{background:var(--puder);border-radius:0}
+.woocommerce-checkout #payment div.payment_box{background:#fff;color:var(--tinta)}.woocommerce-checkout #payment div.payment_box::before{border-bottom-color:#fff}
+.woocommerce #payment #place_order{width:100%;float:none;white-space:normal}
+.woocommerce ul#shipping_method li{margin-bottom:10px}
+.woocommerce form.login,.woocommerce form.register,.woocommerce form.checkout_coupon{border:0;border-radius:0;background:var(--puder);padding:28px}
+.woocommerce-account .woocommerce-MyAccount-navigation ul{list-style:none;padding:0;margin:0}.woocommerce-MyAccount-navigation a{display:block;padding:12px 0;border-bottom:1px solid var(--vonal);text-decoration:none}.woocommerce-MyAccount-navigation .is-active a{font-weight:700;color:var(--bordo)}
+.woocommerce-account .lap-szoveg,.woocommerce-cart .lap-szoveg,.woocommerce-checkout .lap-szoveg{max-width:none}
+.woocommerce-account .woocommerce-MyAccount-content .button{margin:0 6px 6px 0}
+.related{margin-top:48px}
+/* Lábléc */
+.lab{background:var(--mely);color:#fff;padding-block:64px 28px;font-size:16px}
+.lab-racs{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:36px}
+.lab h2{font-size:18px;font-family:var(--szoveg);font-weight:600;letter-spacing:0}.lab ul{list-style:none;margin:0;padding:0}.lab a,.lab button.link{display:inline-block;padding:6px 0;text-decoration:none;background:none;border:0;color:inherit;font:inherit;cursor:pointer;text-align:left}.lab a:hover,.lab button.link:hover{text-decoration:underline}
+.lab-jel{font:500 40px/1 var(--cim);margin:0 0 14px}.lab .elallas{display:inline-flex;align-items:center;min-height:46px;margin-top:14px;padding:0 18px;border:1px solid #fff;font-weight:600}
+.lab-also{margin-top:48px;padding-top:20px;border-top:1px solid rgba(255,255,255,.22);font-size:14px;color:#e3cfcb}
+.lab .sz-harmonizalt{max-width:180px;margin-top:16px}
+
+@media(max-width:1000px){ul.products{grid-template-columns:repeat(2,minmax(0,1fr))}.lepesek{grid-template-columns:repeat(2,minmax(0,1fr))}.lab-racs{grid-template-columns:1fr 1fr}
+.menu-gomb{display:grid;place-items:center}.fej nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;color:var(--tinta);padding:12px var(--ol) 24px;box-shadow:0 20px 30px rgba(28,15,16,.18)}.fej nav.nyitva{display:block}.fej ul{flex-direction:column;gap:0}.fej nav a{width:100%;min-height:50px;border-bottom:1px solid var(--vonal)}}
+@media(max-width:800px){body{font-size:16px}.admin-bar .fej{top:46px}
+.nyito{min-height:0;display:flex;flex-direction:column;background:#6d1a24}.nyito picture,.nyito picture img{position:static}.nyito picture{order:2;margin-top:-40px;-webkit-mask:linear-gradient(transparent,#000 90px);mask:linear-gradient(transparent,#000 90px)}.nyito picture img{height:auto;aspect-ratio:1;object-position:50% 100%}.nyito-szoveg{z-index:1;max-width:none;box-sizing:border-box;padding-block:92px 0}.nyito p{font-size:17px;margin-bottom:20px}
+.fej-jobb .felirat{display:none}.fej-sor{gap:10px;min-height:64px}
+.korbe,.woocommerce div.product,.woocommerce-checkout form.checkout,.monogram .keret{grid-template-columns:minmax(0,1fr)}
+.woocommerce div.product>*,.woocommerce div.product div.images.images,.woocommerce div.product div.summary.summary,.woocommerce-checkout form.checkout>*,.woocommerce-checkout form.checkout #customer_details{grid-column:1;grid-row:auto;position:static}
+.korbe-szoveg{padding:40px var(--ol)}.kiskepes div{position:static;padding:40px var(--ol);max-width:none}.kiskepes{display:flex;flex-direction:column-reverse}.kiskepes img{height:auto}
+ul.products{gap:28px 12px}ul.products li.product .woocommerce-loop-product__title{font-size:18px}}
+@media(max-width:480px){.lepesek,.lab-racs{grid-template-columns:1fr}.szakasz-fej{align-items:start;flex-direction:column;gap:8px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
