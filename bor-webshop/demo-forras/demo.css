@@ -1,0 +1,17 @@
+body{color-scheme:light}
+.menu-gomb{color:inherit}.szinek i{display:inline-block}
+.termek{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+.termek .adat{position:sticky;top:110px}.termek .nagy{width:100%;aspect-ratio:1;object-fit:cover}.termek .ar{font-size:22px;font-weight:600;margin:0 0 14px}
+.kisk{display:flex;gap:10px;margin-top:10px}.kisk button{width:96px;padding:0;border:2px solid transparent;background:none;cursor:pointer}.kisk button[aria-pressed=true]{border-color:var(--bordo)}
+.vesz{display:flex;gap:12px;margin:20px 0}.vesz input{width:82px;min-height:52px;text-align:center}.vesz .gomb{flex:1}
+details{border-top:1px solid var(--vonal);padding:14px 0}summary{cursor:pointer;font-weight:600;min-height:30px}
+.sor{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:18px;align-items:center;padding:18px 0;border-top:1px solid var(--vonal)}.sor h3{margin:0;font-size:20px}.sor p{margin:2px 0;font-size:15px;color:var(--halk)}.sor .jobb{text-align:right;font-weight:600}.sor .db{display:inline-flex;align-items:center;gap:4px}.sor .db button,.torol{min-width:44px;min-height:44px;border:1px solid #8d7a78;background:#fff;font:inherit;cursor:pointer}.torol{border:0;background:none;text-decoration:underline;color:var(--halk);padding:0 10px}
+.ketto{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+.ossz{background:var(--puder);padding:28px}.ossz dl{display:grid;grid-template-columns:1fr auto;gap:10px;margin:0 0 20px}.ossz dd{margin:0;text-align:right}.ossz .vegso{font-size:22px;font-weight:700}.ossz .gomb{width:100%}
+.mezok{display:grid;grid-template-columns:1fr 1fr;gap:16px}.mezok label{font-weight:500;font-size:16px}.mezok .teljes{grid-column:1/-1}.mezok input{display:block;width:100%;margin-top:6px}
+.valaszt label{display:flex;gap:12px;align-items:start;padding:10px 0;cursor:pointer}.valaszt input[type=radio],.valaszt input[type=checkbox]{width:20px;height:20px;min-height:0;margin:3px 0 0;flex:none;accent-color:var(--bordo)}.valaszt small{display:block;color:var(--halk)}
+fieldset{border:0;padding:0;margin:0 0 28px}legend{font:500 26px/1.2 var(--cim);padding:0;margin-bottom:12px}
+.bank{max-width:440px;margin:60px auto;padding:36px;background:#e9edf2;color:#16202c}.bank b{display:block;font-size:30px;margin:16px 0}.bank .gomb{width:100%;margin-top:10px;background:#16202c;border-color:#16202c}.bank .gomb+.gomb{background:#fff;color:#16202c}
+.sz-3d model-viewer{display:block}
+mark{background:#ffe08a}
+@media(max-width:800px){.termek,.ketto{grid-template-columns:minmax(0,1fr)}.termek .adat{position:static}.sor{grid-template-columns:72px minmax(0,1fr)}.sor .jobb{grid-column:2;text-align:left}}
