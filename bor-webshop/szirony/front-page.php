@@ -6,7 +6,7 @@
 </section>
 <section class="szakasz keret"><div class="szakasz-fej"><h2>Táskák</h2><a href="<?php echo esc_url( $kat( 'taskak' ) ); ?>">Minden táska</a></div><?php echo do_shortcode( '[products limit="4" columns="4" category="taskak" orderby="menu_order"]' ); ?></section>
 <section class="korbe">
-	<div class="korbe-kep"><video src="<?php echo esc_url( get_theme_file_uri( 'assets/forgo-taska.mp4' ) ); ?>" autoplay muted loop playsinline aria-label="A Zselic nyeregtáska körbeforog"></video></div>
+	<div class="korbe-kep"><video src="<?php echo esc_url( get_theme_file_uri( 'assets/forgo-taska.mp4' ) ); ?>" poster="<?php echo esc_url( get_theme_file_uri( 'assets/forgo-poszter.jpg' ) ); ?>" autoplay muted loop playsinline aria-label="A Zselic nyeregtáska körbeforog"></video></div>
 	<div class="korbe-szoveg"><h2>Nézd meg minden oldalról</h2><p>A termékoldalakon 3D-ben forgathatod a táskákat: látod a varrást, a csatot és a hátoldalt is, mielőtt döntesz.</p><a class="gomb gomb-vilagos" href="<?php echo esc_url( home_url( '/termek/zselic-nyeregtaska/' ) ); ?>">Zselic nyeregtáska 3D-ben</a></div>
 </section>
 <section class="szakasz keret"><div class="szakasz-fej"><h2>Így készül</h2><a href="<?php echo esc_url( home_url( '/rolunk/' ) ); ?>">A műhelyről</a></div>
