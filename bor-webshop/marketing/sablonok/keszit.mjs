@@ -8,5 +8,5 @@ const HIRD = [
 	['apro', ['1x1'], 'Ajándék, monogrammal', 'Pénztárca, kártyatartó, öv.', '']];
 const b = await chromium.launch(); fs.mkdirSync(ki, { recursive: true });
 for (const [n, F, cim, alcim, gomb] of HIRD) for (const f of F) { const kep = `${be}/${n}-${f}.jpg`; if (!fs.existsSync(kep)) { console.log('hiányzik:', kep); continue; }
-	const p = await b.newPage({ viewport: { width: M[f][0], height: M[f][1] } }); await p.goto(pathToFileURL(H + '/hirdetes.html') + '?' + new URLSearchParams({ f, cim, alcim, gomb, kep: pathToFileURL(kep) })); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(150); await p.screenshot({ path: `${ki}/${n}-${f}.png` }); await p.close(); }
+	const p = await b.newPage({ viewport: { width: M[f][0], height: M[f][1] } }); await p.goto(pathToFileURL(H + '/hirdetes.html') + '?' + new URLSearchParams({ f, cim, alcim, gomb: n === 'lebeg' && f === '1x1' ? '' : gomb, le: n === 'lebeg' && f !== 'szeles' ? (f === '1x1' ? 5 : 8) : 0, kep: pathToFileURL(kep) })); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(150); await p.screenshot({ path: `${ki}/${n}-${f}.png` }); await p.close(); }
 await b.close();
